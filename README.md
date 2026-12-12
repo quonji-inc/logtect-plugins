@@ -4,7 +4,7 @@ Plugins that connect AI coding agents to [logtect](https://logtect.com), a proje
 
 | Plugin | For | What it does |
 | --- | --- | --- |
-| [logtect](plugins/logtect) | Claude Code | Connects logtect's MCP server; groups each instruction's changes into one history entry |
+| [logtect](plugins/logtect) | Claude Code | Connects logtect's MCP server; groups each instruction's changes into one history entry; keeps the conversation behind them (conversation log) |
 
 ## Add this marketplace
 

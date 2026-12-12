@@ -1,10 +1,18 @@
 {
   "name": "logtect",
-  "version": "0.1.0",
-  "description": "Connect Claude Code to logtect: read and change your projects' tasks and docs over MCP. Each of your instructions shows up as one entry in logtect's change history.",
-  "author": { "name": "quonji, inc." },
+  "version": "0.2.0",
+  "description": "Connect Claude Code to logtect: read and change your projects' tasks and docs over MCP. Each of your instructions shows up as one entry in logtect's change history, with the conversation behind it.",
+  "author": {
+    "name": "quonji, inc."
+  },
   "homepage": "https://logtect.com/help/connect",
   "repository": "https://github.com/quonji-inc/logtect-plugins",
   "license": "MIT",
-  "keywords": ["logtect", "mcp", "tasks", "docs", "project-management"]
+  "keywords": [
+    "logtect",
+    "mcp",
+    "tasks",
+    "docs",
+    "project-management"
+  ]
 }

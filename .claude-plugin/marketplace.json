@@ -8,7 +8,7 @@
     {
       "name": "logtect",
       "source": "./plugins/logtect",
-      "description": "Connect Claude Code to logtect: tasks and docs over MCP, with one change-history entry per instruction.",
+      "description": "Connect Claude Code to logtect: tasks and docs over MCP, with one change-history entry per instruction and the conversation behind it.",
       "category": "productivity"
     }
   ]

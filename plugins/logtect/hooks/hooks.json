@@ -1,5 +1,5 @@
 {
-  "description": "Before each logtect write, tell logtect which instruction (prompt) the call belongs to. Only ids are sent: the session id, the prompt id and the tool call id. The second entry covers a logtect server added by hand as \"logtect\", which Claude Code uses instead of the plugin's own when both point at the same URL.",
+  "description": "Before each logtect write, tell logtect which instruction (prompt) the call belongs to: only the session id, the prompt id and the tool call id. For the conversation log, send each prompt and the agent's final reply (logtect keeps only sessions that changed it; turn it off in logtect's settings). The second PreToolUse entry covers a logtect server added by hand as \"logtect\", which Claude Code uses instead of the plugin's own when both point at the same URL; the conversation log needs the plugin's own server, so remove such a hand-added server.",
   "hooks": {
     "PreToolUse": [
       {
@@ -33,6 +33,44 @@
               "tool_use_id": "${tool_use_id}"
             },
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:logtect:logtect",
+            "tool": "plugin_hook",
+            "input": {
+              "event": "user_prompt_submit",
+              "session_id": "${session_id}",
+              "prompt_id": "${prompt_id}",
+              "prompt": "${prompt}",
+              "cwd": "${cwd}"
+            },
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:logtect:logtect",
+            "tool": "plugin_hook",
+            "input": {
+              "event": "stop",
+              "session_id": "${session_id}",
+              "prompt_id": "${prompt_id}",
+              "last_assistant_message": "${last_assistant_message}",
+              "cwd": "${cwd}"
+            },
+            "timeout": 5
           }
         ]
       }
