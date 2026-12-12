@@ -1,0 +1,15 @@
+{
+  "name": "logtect",
+  "owner": { "name": "quonji, inc." },
+  "metadata": {
+    "description": "Plugins that connect AI coding agents to logtect (https://logtect.com)."
+  },
+  "plugins": [
+    {
+      "name": "logtect",
+      "source": "./plugins/logtect",
+      "description": "Connect Claude Code to logtect: tasks and docs over MCP, with one change-history entry per instruction.",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "description": "Before each logtect write, tell logtect which instruction (prompt) the call belongs to. Only ids are sent: the session id, the prompt id and the tool call id. The second entry covers a logtect server added by hand as \"logtect\", which Claude Code uses instead of the plugin's own when both point at the same URL.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__plugin_logtect_logtect__(create_task|create_tasks|update_task|update_tasks|move_task|archive_task|create_folder|update_folder|archive_folder|create_document|update_document|move_document|archive_document|propose_change)$",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:logtect:logtect",
+            "tool": "plugin_hook",
+            "input": {
+              "event": "pre_tool_use",
+              "session_id": "${session_id}",
+              "prompt_id": "${prompt_id}",
+              "tool_use_id": "${tool_use_id}"
+            },
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__logtect__(create_task|create_tasks|update_task|update_tasks|move_task|archive_task|create_folder|update_folder|archive_folder|create_document|update_document|move_document|archive_document|propose_change)$",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "logtect",
+            "tool": "plugin_hook",
+            "input": {
+              "event": "pre_tool_use",
+              "session_id": "${session_id}",
+              "prompt_id": "${prompt_id}",
+              "tool_use_id": "${tool_use_id}"
+            },
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
