@@ -2,7 +2,7 @@
   "mcpServers": {
     "logtect": {
       "type": "http",
-      "url": "https://logtect.com/api/mcp"
+      "url": "https://app.logtect.com/api/mcp"
     }
   }
 }

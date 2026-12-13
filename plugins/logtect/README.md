@@ -4,7 +4,7 @@ Connects Claude Code to [logtect](https://logtect.com), so Claude can read and c
 
 ## What it does
 
-- **Connects logtect's MCP server** (`https://logtect.com/api/mcp`). No terminal commands needed.
+- **Connects logtect's MCP server** (`https://app.logtect.com/api/mcp`). No terminal commands needed.
 - **One history entry per instruction.** Before each logtect write, a hook tells logtect which of your instructions (prompts) the call belongs to: it sends only the session id, the prompt id and the tool call id. All changes Claude makes for one instruction appear as one entry in logtect's change history, and a person can revert them together.
 - **Conversation log.** Hooks send each of your prompts and Claude's final reply of the turn, so people can read why a change was made. logtect keeps only sessions that changed logtect (the whole session, with the changes marked); other sessions are shown to no one, you included, and deleted within a day. Tool output, file contents and thinking are never sent; obvious secrets are masked before saving. It is on by default: turn it off, or choose what project members see, in logtect under **Settings → Connect AI agents (MCP) → Conversation log**.
 
@@ -15,7 +15,7 @@ Connects Claude Code to [logtect](https://logtect.com), so Claude can read and c
 
 That's all. Ask Claude something like "List my logtect projects".
 
-If you also added logtect by hand (`claude mcp add … logtect https://logtect.com/api/mcp`), remove that server (`claude mcp remove logtect`): Claude Code then uses the hand-added one instead of the plugin's, and the conversation log needs the plugin's own server.
+If you also added logtect by hand (`claude mcp add … logtect https://app.logtect.com/api/mcp`), remove that server (`claude mcp remove logtect`): Claude Code then uses the hand-added one instead of the plugin's, and the conversation log needs the plugin's own server.
 
 ## Install
 

@@ -1,6 +1,6 @@
 {
   "name": "logtect",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Connect Claude Code to logtect: read and change your projects' tasks and docs over MCP. Each of your instructions shows up as one entry in logtect's change history, with the conversation behind it.",
   "author": {
     "name": "quonji, inc."
