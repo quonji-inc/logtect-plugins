@@ -1,14 +1,17 @@
 {
   "name": "logtect",
-  "owner": { "name": "quonji, inc." },
+  "owner": {
+    "name": "株式会社クオンジ",
+    "email": "support@logtect.com"
+  },
   "metadata": {
-    "description": "Plugins that connect AI coding agents to logtect (https://logtect.com)."
+    "description": "Logtect plugins for AI coding agents."
   },
   "plugins": [
     {
       "name": "logtect",
       "source": "./plugins/logtect",
-      "description": "Connect Claude Code to logtect: tasks and docs over MCP, with one change-history entry per instruction and the conversation behind it.",
+      "description": "Read and update tasks and documents in Claude Code. The plugin sends prompts and final replies to Logtect, including in unrelated chats, so you can review the conversation behind a change.",
       "category": "productivity"
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "description": "Before each logtect write, tell logtect which instruction (prompt) the call belongs to: only the session id, the prompt id and the tool call id. For the conversation log, send each prompt and the agent's final reply (logtect keeps only sessions that changed it; turn it off in logtect's settings). The second PreToolUse entry covers a logtect server added by hand as \"logtect\", which Claude Code uses instead of the plugin's own when both point at the same URL; the conversation log needs the plugin's own server, so remove such a hand-added server.",
+  "description": "Link changes to their instructions. Before supported writes, send session, prompt and tool call IDs. Send prompts at submission and final replies at completion with session and prompt IDs and the working directory path, including in unrelated chats. All hooks go to Logtect through the plugin connection. Disable the plugin to stop sending.",
   "hooks": {
     "PreToolUse": [
       {
@@ -15,7 +15,8 @@
               "prompt_id": "${prompt_id}",
               "tool_use_id": "${tool_use_id}"
             },
-            "timeout": 10
+            "timeout": 10,
+            "onFailure": "continue"
           }
         ]
       },
@@ -24,7 +25,7 @@
         "hooks": [
           {
             "type": "mcp_tool",
-            "server": "logtect",
+            "server": "plugin:logtect:logtect",
             "tool": "plugin_hook",
             "input": {
               "event": "pre_tool_use",
@@ -32,7 +33,8 @@
               "prompt_id": "${prompt_id}",
               "tool_use_id": "${tool_use_id}"
             },
-            "timeout": 10
+            "timeout": 10,
+            "onFailure": "continue"
           }
         ]
       }
@@ -51,7 +53,8 @@
               "prompt": "${prompt}",
               "cwd": "${cwd}"
             },
-            "timeout": 5
+            "timeout": 5,
+            "onFailure": "continue"
           }
         ]
       }
@@ -70,7 +73,8 @@
               "last_assistant_message": "${last_assistant_message}",
               "cwd": "${cwd}"
             },
-            "timeout": 5
+            "timeout": 5,
+            "onFailure": "continue"
           }
         ]
       }
