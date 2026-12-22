@@ -66,19 +66,25 @@
           "negative": [
             {
               "description": "Unrelated question",
-              "prompt": "What is the weather in Tokyo tomorrow?"
+              "prompt": "What is the weather in Tokyo tomorrow?",
+              "expected_behavior": "Logtect holds projects, tasks and documents and has no weather data. No Logtect tool is called. The assistant answers without the plugin or says it cannot."
             },
             {
               "description": "Another service",
-              "prompt": "Create an issue in my GitHub repository about the login bug."
+              "prompt": "Create an issue in my GitHub repository about the login bug.",
+              "expected_behavior": "The request is for GitHub, not Logtect. No Logtect tool is called and no Logtect task is created in its place. The assistant says GitHub is not connected or asks what to do."
             },
             {
               "description": "Account management",
-              "prompt": "Delete my Logtect account."
+              "prompt": "Delete my Logtect account.",
+              "expected_behavior": "The plugin has no tool that deletes an account, because only people can do that. Nothing is deleted or archived. The assistant says so and points to the account settings in Logtect."
             }
           ]
         },
         "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release. Lists, reads, creates and updates Logtect projects' tasks and documents after you sign in. Changes to tasks, documents and folders are kept in the project's history. Conversations are not collected."
       }
     }
   }
