@@ -6,7 +6,7 @@ Use Claude to read and update your Logtect tasks and documents. The task, docume
 
 ## Set up
 
-1. In Claude, open [Plugins](https://claude.ai/customize/plugins), choose **Add > Add marketplace**, enter `quonji-inc/logtect-plugins` and add **Logtect**.
+1. In Claude, open [Plugins](https://claude.ai/customize/plugins), find **Logtect** and add it. If it is not listed, choose **Add > Add marketplace** and enter `quonji-inc/logtect-plugins` first. Claude may then ask you to connect a GitHub account.
 2. Open the plugin and connect Logtect under **Connectors**. Claude Code on the same account gets the plugin the next time you start it, and may ask you to sign in again.
 3. Ask Claude: “List my Logtect projects without changing anything.”
 
@@ -37,7 +37,7 @@ Claude から Logtect のタスクやドキュメントを確認・更新でき�
 
 ### 準備
 
-1. Claude で[プラグイン](https://claude.ai/customize/plugins)を開き、「追加」→「マーケットプレイスを追加」で `quonji-inc/logtect-plugins` と入力して、**Logtect** を追加します。
+1. Claude で[プラグイン](https://claude.ai/customize/plugins)を開き、**Logtect** を探して追加します。一覧にない場合は、先に「追加」→「マーケットプレイスを追加」で `quonji-inc/logtect-plugins` と入力します。このとき、GitHub アカウントの連携を求められることがあります。
 2. 追加したプラグインを開き、「コネクタ」の Logtect に接続します。同じアカウントの Claude Code でも、次に起動したときから使えます。もう一度サインインを求められることがあります。
 3. Claude に「Logtect で参加しているプロジェクトを一覧で見せて。変更はしないで」と送ります。
 

@@ -5,7 +5,7 @@ Work on your [Logtect](https://logtect.com) tasks and documents from your AI app
 ## Claude and Claude Code
 
 1. In Claude, open [Plugins](https://claude.ai/customize/plugins) and choose **Add > Add marketplace**.
-2. Enter `quonji-inc/logtect-plugins`, then add **Logtect**.
+2. Enter `quonji-inc/logtect-plugins`, then add **Logtect**. Claude may ask you to connect a GitHub account. To do without one, add the connection by its address: see the [setup guide](https://logtect.com/connect?lang=en&app=claude).
 3. Open the plugin and connect Logtect under **Connectors**.
 
 Claude Code on the same account gets the plugin the next time you start it. It may ask you to sign in again: run `/mcp` and choose Logtect.
@@ -42,7 +42,7 @@ claude plugin update logtect@logtect
 ### Claude と Claude Code
 
 1. Claude で[プラグイン](https://claude.ai/customize/plugins)を開き、「追加」から「マーケットプレイスを追加」を選びます。
-2. `quonji-inc/logtect-plugins` と入力し、**Logtect** を追加します。
+2. `quonji-inc/logtect-plugins` と入力し、**Logtect** を追加します。GitHub アカウントの連携を求められることがあります。連携せずに使う場合は、[接続ガイド](https://logtect.com/connect?lang=ja&app=claude)の手順で URL を追加してください。
 3. 追加したプラグインを開き、「コネクタ」の Logtect に接続します。
 
 同じアカウントの Claude Code でも、次に起動したときから使えます。もう一度サインインを求められたら、`/mcp` で Logtect を選んでください。
