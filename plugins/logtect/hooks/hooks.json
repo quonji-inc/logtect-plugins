@@ -1,80 +1,13 @@
 {
-  "description": "Link changes to their instructions. Before supported writes, send session, prompt and tool call IDs. Send prompts at submission and final replies at completion with session and prompt IDs and the working directory path, including in unrelated chats. All hooks go to Logtect through the plugin connection. Disable the plugin to stop sending.",
+  "description": "When you send a message, give Claude the work_id for the Logtect changes it leads to. The message is not used, stored or sent.",
   "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "^mcp__plugin_logtect_logtect__(create_task|create_tasks|update_task|update_tasks|move_task|archive_task|create_folder|update_folder|archive_folder|create_document|update_document|move_document|archive_document|propose_change)$",
-        "hooks": [
-          {
-            "type": "mcp_tool",
-            "server": "plugin:logtect:logtect",
-            "tool": "plugin_hook",
-            "input": {
-              "event": "pre_tool_use",
-              "session_id": "${session_id}",
-              "prompt_id": "${prompt_id}",
-              "tool_use_id": "${tool_use_id}"
-            },
-            "timeout": 10,
-            "onFailure": "continue"
-          }
-        ]
-      },
-      {
-        "matcher": "^mcp__logtect__(create_task|create_tasks|update_task|update_tasks|move_task|archive_task|create_folder|update_folder|archive_folder|create_document|update_document|move_document|archive_document|propose_change)$",
-        "hooks": [
-          {
-            "type": "mcp_tool",
-            "server": "plugin:logtect:logtect",
-            "tool": "plugin_hook",
-            "input": {
-              "event": "pre_tool_use",
-              "session_id": "${session_id}",
-              "prompt_id": "${prompt_id}",
-              "tool_use_id": "${tool_use_id}"
-            },
-            "timeout": 10,
-            "onFailure": "continue"
-          }
-        ]
-      }
-    ],
     "UserPromptSubmit": [
       {
         "hooks": [
           {
-            "type": "mcp_tool",
-            "server": "plugin:logtect:logtect",
-            "tool": "plugin_hook",
-            "input": {
-              "event": "user_prompt_submit",
-              "session_id": "${session_id}",
-              "prompt_id": "${prompt_id}",
-              "prompt": "${prompt}",
-              "cwd": "${cwd}"
-            },
-            "timeout": 5,
-            "onFailure": "continue"
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "mcp_tool",
-            "server": "plugin:logtect:logtect",
-            "tool": "plugin_hook",
-            "input": {
-              "event": "stop",
-              "session_id": "${session_id}",
-              "prompt_id": "${prompt_id}",
-              "last_assistant_message": "${last_assistant_message}",
-              "cwd": "${cwd}"
-            },
-            "timeout": 5,
-            "onFailure": "continue"
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/turn.sh\"",
+            "timeout": 3
           }
         ]
       }

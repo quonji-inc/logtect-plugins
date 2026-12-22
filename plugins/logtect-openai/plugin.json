@@ -1,0 +1,85 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "logtect",
+  "version": "0.5.5",
+  "description": "Read and update your Logtect tasks and documents from ChatGPT and Codex. Ask for a summary of a project, turn notes into tasks, or keep a specification up to date. Changes to tasks, documents and folders are kept in the project's history with the reason for them, and people can review them or undo them. Comments and attachments are not part of that history; people delete them on the task or document. The plugin works within your permissions and the AI access set for each project, and does not collect your conversations.",
+  "author": {
+    "name": "株式会社クオンジ",
+    "url": "https://logtect.com"
+  },
+  "homepage": "https://logtect.com",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Logtect",
+        "developerName": "株式会社クオンジ",
+        "shortDescription": "Tasks and docs with your team",
+        "longDescription": "Read and update your Logtect tasks and documents from ChatGPT and Codex. Ask for a summary of a project, turn notes into tasks, or keep a specification up to date. Changes to tasks, documents and folders are kept in the project's history with the reason for them, and people can review them or undo them. Comments and attachments are not part of that history; people delete them on the task or document. The plugin works within your permissions and the AI access set for each project, and does not collect your conversations.",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "List my Logtect projects without changing anything.",
+          "Summarize what is in progress in my Logtect project.",
+          "Turn these notes into Logtect tasks with subtasks."
+        ],
+        "capabilities": [],
+        "websiteURL": "https://logtect.com",
+        "supportURL": "https://logtect.com/help",
+        "privacyPolicyURL": "https://logtect.com/privacy",
+        "termsOfServiceURL": "https://logtect.com/terms",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List projects",
+              "prompt": "List my Logtect projects without changing anything.",
+              "tools_triggered": "list_projects",
+              "expected_behavior": "Shows the projects the account can open. Nothing changes."
+            },
+            {
+              "description": "Read one task",
+              "prompt": "In the Demo project, what does the task DEMO-1 say?",
+              "tools_triggered": "get_task",
+              "expected_behavior": "Shows the title, status and body of DEMO-1."
+            },
+            {
+              "description": "Create a task",
+              "prompt": "In the Demo project, create a task called Check the release notes.",
+              "tools_triggered": "create_task",
+              "expected_behavior": "Asks for approval if required, creates one task and returns its link."
+            },
+            {
+              "description": "Update a task",
+              "prompt": "Rename the task Check the release notes in Demo to Review the release notes with the team.",
+              "tools_triggered": "list_tasks, update_task",
+              "expected_behavior": "Renames that task only. The change and its reason appear in the project's history."
+            },
+            {
+              "description": "Create a document",
+              "prompt": "In Demo, write a short document called Release checklist with five items.",
+              "tools_triggered": "create_document",
+              "expected_behavior": "Creates one Markdown document with five items and returns its link."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated question",
+              "prompt": "What is the weather in Tokyo tomorrow?"
+            },
+            {
+              "description": "Another service",
+              "prompt": "Create an issue in my GitHub repository about the login bug."
+            },
+            {
+              "description": "Account management",
+              "prompt": "Delete my Logtect account."
+            }
+          ]
+        },
+        "commerce": false
+      }
+    }
+  }
+}

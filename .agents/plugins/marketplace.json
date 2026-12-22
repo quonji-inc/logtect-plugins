@@ -1,0 +1,20 @@
+{
+  "name": "logtect",
+  "interface": {
+    "displayName": "Logtect"
+  },
+  "plugins": [
+    {
+      "name": "logtect",
+      "source": {
+        "source": "local",
+        "path": "./plugins/logtect-openai"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

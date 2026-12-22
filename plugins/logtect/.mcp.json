@@ -2,7 +2,7 @@
   "mcpServers": {
     "logtect": {
       "type": "http",
-      "url": "https://app.logtect.com/api/mcp?plugin=claude-code-v1"
+      "url": "https://app.logtect.com/api/mcp"
     }
   }
 }

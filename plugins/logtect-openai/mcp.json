@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "logtect": {
+      "type": "streamable-http",
+      "url": "https://app.logtect.com/api/mcp"
+    }
+  }
+}

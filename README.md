@@ -1,54 +1,76 @@
-# Logtect for Claude Code
+# Logtect plugins
 
-Use [Logtect](https://logtect.com/connect) to work on tasks and documents in Claude Code. Open a change in Logtect History to review the instruction and final reply that explain it.
+Work on your [Logtect](https://logtect.com) tasks and documents from your AI app. Each app needs one plugin. **The plugins do not store or send your conversations.**
 
-**Before connecting** — When enabled and signed in, the plugin sends each prompt on submission and Claude’s final reply on completion to Logtect (株式会社クオンジ), even in unrelated chats. It includes the working directory path and identifiers. Recording starts on. Only you can read new logs by default. Turning off recording in Logtect stops storage. Disable the plugin to stop sending. [What gets sent, shared and deleted](plugins/logtect/README.md#conversation-log-and-privacy)
+## Claude and Claude Code
 
-## Install or update
+1. In Claude, open [Plugins](https://claude.ai/customize/plugins) and choose **Add > Add marketplace**.
+2. Enter `quonji-inc/logtect-plugins`, then add **Logtect**.
+3. Open the plugin and connect Logtect under **Connectors**.
 
-For a new installation, run these commands in a terminal.
+Claude Code on the same account gets the plugin the next time you start it. It may ask you to sign in again: run `/mcp` and choose Logtect.
+
+If you use Claude Code without a Claude account, install it in a terminal instead:
 
 ```sh
 claude plugin marketplace add quonji-inc/logtect-plugins
 claude plugin install logtect@logtect
 ```
 
-**Already installed?** Update both the marketplace and the plugin. Older versions use an address that cannot record conversations once the standalone MCP connection is separated.
+## Codex
+
+```sh
+codex plugin marketplace add quonji-inc/logtect-plugins
+codex plugin add logtect@logtect
+```
+
+## If you installed Logtect before
+
+Versions 0.2.x sent prompts and final replies to Logtect. This version does not. Update it and restart Claude Code:
 
 ```sh
 claude plugin marketplace update logtect
 claude plugin update logtect@logtect
 ```
 
-Restart Claude Code and check for **Logtect 0.2.3**. In `/mcp`, select **plugin:logtect:logtect** at `https://app.logtect.com/api/mcp?plugin=claude-code-v1`. Sign in again if prompted. A connected manual entry named `logtect` alone does not confirm that the plugin is signed in. [Check a test change](plugins/logtect/README.md#verify-the-connection)
-
-[Privacy](https://logtect.com/privacy) · [support@logtect.com](mailto:support@logtect.com)
+[Setup guide](https://logtect.com/connect?lang=en) · [Privacy](https://logtect.com/privacy?lang=en) · [Support](mailto:support@logtect.com)
 
 ## 日本語
 
-Claude Code から [Logtect](https://logtect.com/connect?lang=ja) のタスクやドキュメントを更新できます。変更履歴で、その変更のもとになった指示と最終回答を確認できます。
+お使いの AI アプリから [Logtect](https://logtect.com) のタスクやドキュメントを確認・更新できます。アプリごとに入れるプラグインは1つです。**プラグインは、会話を保存も送信もしません。**
 
-**接続する前に**　プラグインが有効でサインインしている間は、Logtect と無関係な会話でも、指示を入力したときにその内容を、回答が完了したときに最終回答を Logtect（株式会社クオンジ）へ送ります。作業フォルダのパスと識別子も送ります。初期設定では記録はオンで、読めるのは本人だけです。Logtect で記録をオフにすると保存が止まります。送信も止めるにはプラグインを無効にしてください。[送信・共有・削除の詳細](plugins/logtect/README.md#会話の記録とプライバシー)
+### Claude と Claude Code
 
-### インストールと更新
+1. Claude で[プラグイン](https://claude.ai/customize/plugins)を開き、「追加」から「マーケットプレイスを追加」を選びます。
+2. `quonji-inc/logtect-plugins` と入力し、**Logtect** を追加します。
+3. 追加したプラグインを開き、「コネクタ」の Logtect に接続します。
 
-初めて使う場合は、ターミナルで次のコマンドを実行します。
+同じアカウントの Claude Code でも、次に起動したときから使えます。もう一度サインインを求められたら、`/mcp` で Logtect を選んでください。
+
+Claude のアカウントを使わずに Claude Code を利用している場合は、ターミナルで入れます。
 
 ```sh
 claude plugin marketplace add quonji-inc/logtect-plugins
 claude plugin install logtect@logtect
 ```
 
-**すでにお使いの場合**　MCP 単体とプラグインの接続先を分けるため、旧版の接続先では会話を記録できなくなります。マーケットプレイスとプラグインを両方更新してください。
+### Codex
+
+```sh
+codex plugin marketplace add quonji-inc/logtect-plugins
+codex plugin add logtect@logtect
+```
+
+### 以前に Logtect のプラグインを入れた方へ
+
+0.2 系の版は、指示と最終回答を Logtect に送っていました。この版は送りません。次のコマンドで更新し、Claude Code を再起動してください。
 
 ```sh
 claude plugin marketplace update logtect
 claude plugin update logtect@logtect
 ```
 
-Claude Code を再起動し、**Logtect 0.2.3** を確認します。`/mcp` で接続先が `https://app.logtect.com/api/mcp?plugin=claude-code-v1` の **plugin:logtect:logtect** を選び、求められたらもう一度サインインしてください。手動で追加した `logtect` だけが接続済みでも、プラグインの認証が済んでいるとは限りません。[テスト用の変更で確認する](plugins/logtect/README.md#接続を確認する)
-
-[プライバシーポリシー](https://logtect.com/privacy?lang=ja) · [support@logtect.com](mailto:support@logtect.com)
+[接続ガイド](https://logtect.com/connect?lang=ja) · [プライバシーポリシー](https://logtect.com/privacy?lang=ja) · [お問い合わせ](mailto:support@logtect.com)
 
 ## License
 
