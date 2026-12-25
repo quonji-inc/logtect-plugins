@@ -1,6 +1,6 @@
 {
   "name": "logtect",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "displayName": "Logtect",
   "description": "Read and update your Logtect tasks and documents. The task, document and folder changes made for one instruction appear together in each project's History. When you send a message, a hook gives Claude a new id to put on its Logtect changes. The grouping depends on Claude using it, and a pause of 15 minutes starts a new entry. The plugin does not store or send conversations.",
   "author": {

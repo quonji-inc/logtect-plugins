@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "logtect",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "description": "Read and update your Logtect tasks and documents from ChatGPT and Codex. Ask for a summary of a project, turn notes into tasks, or keep a specification up to date. Changes to tasks, documents and folders are kept in the project's history with the reason for them, and people can review them or undo them. Comments and attachments are not part of that history; people delete them on the task or document. The plugin works within your permissions and the AI access set for each project, and does not collect your conversations.",
   "author": {
     "name": "株式会社クオンジ",
